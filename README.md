@@ -11,6 +11,8 @@ The project uses a **Raspberry Pi Pico 2 W** to interface directly with the T480
 > - [ ] TrackPoint support
 > - [ ] Bluetooth HID support
 
+![A working prototype](photos/keyboard_image.jpg)
+
 ## Features
 
 ### Implemented
