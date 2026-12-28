@@ -31,18 +31,21 @@ The project uses a **Raspberry Pi Pico 2 W** to interface directly with the T480
 | Component | Description |
 |---|---|
 | Microcontroller | Raspberry Pi Pico 2 W (RP2350) |
-| Keyboard | Lenovo ThinkPad T480 |
-| Keyboard FRU | 01HX389 |
-| Keyboard ribbon cable | 01HX388 |
-| Ribbon connector | 36-pin, 0.5 mm pitch |
+| Keyboard | Lenovo ThinkPad T480, FRU 01HX389 |
+| Two 8-bit shift registers | 74HC595 |
+| P-MOSFET | Wayon WML50P04TS |
+| Battery | 1S 3,7V Li-Pol |
+| Battery charging | TP4056 + protection circuit |
+| Ribbon connector | 36-pin, 0.5 mm pitch (keyboard) |
+| Ribbon connector | 12-pin, 1.0 mm pitch (trackpoint) |
 
 ### Keyboard interface
 
 The original keyboard is connected through a 36-pin FFC ribbon cable. Its key matrix is scanned directly by the Pico.
 
 Current matrix configuration:
-- 8 rows
-- 16 columns
+- 8 rows (inputs scanned via Pico GPIO)
+- 16 columns (driven by shift registers over SPI)
 - No external diodes
 - SPI0-based scanning
 - 1 MHz SPI clock
