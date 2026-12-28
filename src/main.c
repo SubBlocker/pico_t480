@@ -42,14 +42,15 @@ int main() {
 
         tud_task(); // tinyusb device task
 
-        if (!tud_hid_n_ready(ITF_KEYBOARD)) continue;
+        if (tud_hid_n_ready(ITF_KEYBOARD)) {
 
-        uint8_t keycodes[6];
-        uint8_t modifier;
+            uint8_t keycodes[6];
+            uint8_t modifier;
 
-        if (keyboard_task(keycodes, &modifier)) {
-            
-            tud_hid_n_keyboard_report(ITF_KEYBOARD, 0, modifier, keycodes);
+            if (keyboard_task(keycodes, &modifier)) {
+                
+                tud_hid_n_keyboard_report(ITF_KEYBOARD, 0, modifier, keycodes);
+            }
         }
     }
 
